@@ -57,7 +57,7 @@ function compareFlatRows(left: BomViewRow, right: BomViewRow) {
 }
 
 function escapeCsvCell(value: string) {
-  const normalizedValue = value.replace(/\r?\n/g, " ").trim()
+  const normalizedValue = value.replace(/\r\n|\r|\n/g, " ").trim()
   const escapedValue = normalizedValue.replace(/"/g, '""')
 
   if (/[",]/.test(escapedValue)) {

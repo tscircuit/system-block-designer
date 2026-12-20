@@ -88,11 +88,18 @@ export function getPathLength(points: Point[]) {
 }
 
 export function getBendCount(points: Point[]) {
+  const uniquePoints: Point[] = []
+  for (const point of points) {
+    const previous = uniquePoints[uniquePoints.length - 1]
+    if (!previous || previous.x !== point.x || previous.y !== point.y) {
+      uniquePoints.push(point)
+    }
+  }
   let bends = 0
-  for (let i = 2; i < points.length; i++) {
-    const a = points[i - 2]
-    const b = points[i - 1]
-    const c = points[i]
+  for (let i = 2; i < uniquePoints.length; i++) {
+    const a = uniquePoints[i - 2]
+    const b = uniquePoints[i - 1]
+    const c = uniquePoints[i]
     const prevHorizontal = a.y === b.y
     const nextHorizontal = b.y === c.y
     if (prevHorizontal !== nextHorizontal) bends++

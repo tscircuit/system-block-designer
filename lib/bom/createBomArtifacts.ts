@@ -449,8 +449,9 @@ function parsePriceBreaks(price: string | undefined) {
     return rows.flatMap((row) => {
       if (
         typeof row.qFrom !== "number" ||
+        !Number.isFinite(row.qFrom) ||
         typeof row.price !== "number" ||
-        Number.isNaN(row.price)
+        !Number.isFinite(row.price)
       ) {
         return []
       }
@@ -478,12 +479,17 @@ function pickUnitPriceForQuantity(
     (price) =>
       quantity >= price.qFrom && (price.qTo === null || quantity <= price.qTo),
   )
+  if (matchingPrice) return matchingPrice.price
 
-  return matchingPrice?.price ?? prices[0]?.price ?? null
+  const qualifyingTiers = prices
+    .filter((price) => quantity >= price.qFrom)
+    .sort((left, right) => right.qFrom - left.qFrom)
+
+  return qualifyingTiers[0]?.price ?? prices[0]?.price ?? null
 }
 
 function formatUnitPrice(value: number | null) {
-  if (value == null || Number.isNaN(value)) return "—"
+  if (value == null || !Number.isFinite(value)) return "—"
 
   if (value >= 0.01) {
     return `${trimTrailingZeros(value.toFixed(4))} USD`
@@ -493,7 +499,7 @@ function formatUnitPrice(value: number | null) {
 }
 
 function formatStock(value: number | null) {
-  if (value == null || Number.isNaN(value)) return "—"
+  if (value == null || !Number.isFinite(value)) return "—"
   return value.toLocaleString("en-US")
 }
 

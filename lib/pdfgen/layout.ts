@@ -529,6 +529,18 @@ export function contain(
   targetWidth: number,
   targetHeight: number,
 ) {
+  if (
+    !Number.isFinite(sourceWidth) ||
+    !Number.isFinite(sourceHeight) ||
+    !Number.isFinite(targetWidth) ||
+    !Number.isFinite(targetHeight) ||
+    sourceWidth <= 0 ||
+    sourceHeight <= 0 ||
+    targetWidth <= 0 ||
+    targetHeight <= 0
+  ) {
+    return { width: 0, height: 0 }
+  }
   const scale = Math.min(targetWidth / sourceWidth, targetHeight / sourceHeight)
   return {
     width: sourceWidth * scale,

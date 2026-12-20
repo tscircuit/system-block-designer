@@ -7,6 +7,7 @@ export function pathPointsToSvgPath(
   points: Point[],
   radius = DEFAULT_CORNER_RADIUS,
 ) {
+  if (points.length === 0) return ""
   const filteredPoints = removeConsecutiveDuplicatePoints(points)
 
   if (filteredPoints.length < 3) {
@@ -16,7 +17,10 @@ export function pathPointsToSvgPath(
     )
   }
 
-  return roundedPolylineToSvgPath(filteredPoints, radius)
+  const safeRadius = Number.isFinite(radius)
+    ? Math.max(0, radius)
+    : DEFAULT_CORNER_RADIUS
+  return roundedPolylineToSvgPath(filteredPoints, safeRadius)
 }
 
 function removeConsecutiveDuplicatePoints(points: Point[]) {

@@ -184,8 +184,9 @@ function renderBlockIcon(
 ) {
   const iconName = icon ?? "chip"
   const color = normalizeIconColor(iconColor)
-  const path =
-    iconName in ICON_PATHS ? ICON_PATHS[iconName as IconName] : ICON_PATHS.chip
+  const path = Object.prototype.hasOwnProperty.call(ICON_PATHS, iconName)
+    ? ICON_PATHS[iconName as IconName]
+    : ICON_PATHS.chip
 
   return `<g transform="translate(${round(x)},${round(y)}) scale(${round(size / 24)})" fill="none" stroke="${escapeAttribute(color)}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</g>`
 }
